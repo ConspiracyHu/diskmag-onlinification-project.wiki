@@ -80,6 +80,49 @@ pqrstuvwxyz{|}~⌂
 αßΓπΣσµτΦΘΩδ∞φε∩
 ≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ 
 ```
-...but there's a good chance that your magazine has swapped out some of the characters, so check manually.
+...but there's a good chance that your magazine has swapped out some of the characters, so check manually and update the textbox when needed - you'll need this later. You can also go to the **Meta** tab to set a font name and author, if you want to.
 
 Once you're good, make sure you press both **Save TTF** (top right) and **Export** (top left)
+
+## Step 4: Convert TTF to WOFF/WOFF2
+
+Just use something like https://transfonter.org/ - you can do it locally if you have the tools.
+
+## Step 5: Retrieve the unicode values from the glyph tab
+
+Not done yet - because your mag data will still be in ASCII, you need to convert back the above glyph tab (or the one you modified it to) into a look-up table. Again, once you've exported the JSON, you can script your way out of this:
+```php
+$data = json_decode(file_get_contents("MyFont.json"),true);
+if ($data)
+{
+  foreach($data["in-glyphs"] as $v2)
+  {
+    $v = substr(json_encode($v2),1,-1);
+  
+    for ($x = 0; $x<strlen($v); $x++)
+    {
+      if ($v[$x]=="\\")
+      {
+        if($v[$x+1]=="u")
+        {
+          $t = substr($v,$x+2,4);
+          list($u) = sscanf($t,"%x");
+          printf("%4d, ",$u);
+          $x+=5;
+        }
+        else
+        {
+          printf("%4d, ",ord($v[$x+1]));
+          $x++;
+        }
+      }
+      else
+      {
+        printf("%4d, ",ord($v[$x]));
+      }
+    }
+    echo "\n";
+  }
+}
+```
+This isn't pretty, but it'll work fine.
