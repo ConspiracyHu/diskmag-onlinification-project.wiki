@@ -38,5 +38,48 @@ function fontToBitmap($fontData,$filename)
   imagepng($i,$filename);
 }
 ```
+...but of course you can use any language.
+
 The result should look something like this:
+
 ![image](https://user-images.githubusercontent.com/1702533/147386007-aef4067b-bff0-4d13-b7c0-930d8f0f0626.png)
+
+## Step 3: Bitmap font to TTF
+
+This is both easy and arduous: open https://yal.cc/r/20/pixelfont/ in a browser, load in the image, and fill out the necessary parameters; the following settings are common for a "standard" 8x16 font:
+### "Output" Tab:
+* Pixel size = 128
+* Em size = 2048
+* Ascent = 1536
+* Descent = -512
+### "Input" Tab:
+* Tile width = 8
+* Tile height = 16
+* Offset X = 1 
+* Baseline = 12
+* Monospace = checked
+
+Everything else you should set to 0.
+
+The common LATIN-1 character-/glyphset looks like this:
+```
+ ☺☻♥♦♣♠•◘○◙♂♀♪♫☼
+►◄↕‼¶§▬↨↑↓→←∟↔▲▼
+ !"#$%&'()*+,-./
+0123456789:;<=>?
+@ABCDEFGHIJKLMNO
+PQRSTUVWXYZ[\]^_
+`abcdefghijklmno
+pqrstuvwxyz{|}~⌂
+ÇüéâäàåçêëèïÍÍÄÅ
+ÉæÆőöôûùÿÖÜ¢£¥₧ƒ
+áíóúñÑªº¿⌐¬½¼¡«»
+░▒▓│┤╡╢╖╕╣║╗╝╜╛┐
+└┴┬├─┼╞╟╚╔╩╦╠═╬╧
+╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀
+αßΓπΣσµτΦΘΩδ∞φε∩
+≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ 
+```
+...but there's a good chance that your magazine has swapped out some of the characters, so check manually.
+
+Once you're good, make sure you press both **Save TTF** (top right) and **Export** (top left)
