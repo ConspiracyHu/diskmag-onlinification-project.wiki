@@ -44,5 +44,12 @@ júliusban  </span>
 Note how when there's a change, the state manager will attempt to close the previous tag. This makes the markup fairly bloated, but it's something we have to live with.
 
 ## class MagInterface
-This is the wrapper class each magazine sits in.
+This is the wrapper class each magazine sits in. The functions are documented in the source, so instead here's a set of considerations and recommended workflow:
 
+1. First, implement the following "abstract" functions: `getMagDisplayName`, `getExtension`, `getIssues`, `generateHTML` and `getModes` - most of these are fairly self-explanatory, with the exception of `getIssues`: since this file both serves as data for JavaScript and the actual website, this has to be well-formed JSON! Again, check existing mags for reference
+2. Second, implement `loadMagIssueData`: This function receives an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) with the mag datafile specified in the `url` field of the `getIssues` record, and should return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) which it resolves once it's done loading. 
+3. Next, implement `loadFileFromArchive` if possible (some mags don't necessarily have a file-based system, so may just have to return `null` here); again this receives a filename (or index), and should return a Promise that resolves with an ArrayBuffer of the file contents. This will allow helper functions like `loadASCIIStringFromArchive` to sit on top.
+4. Implement `loadMenu` and `loadArchive`; the former's first parameter is a boolean that's true when the mag is first loaded - use this to reset the scrolling and stuff. The latter receives an article filename or index as parameter.
+
+Other tips:
+* Use `this.issueX` and `this.issueY` and `window.onresize()` to change the mag resolution if it wasn't 640x480.
