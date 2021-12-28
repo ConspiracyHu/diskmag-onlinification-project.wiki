@@ -1,4 +1,4 @@
-# How to convert 8x16 (or 8x8 bitmap fonts) to webfont
+# How to convert 8x16 (or 8x8) bitmap fonts to webfont
 
 ## Step 1: Find the font
 Find and extract the font of the magazine from the .EXE - you can usually recognize them by being a N-byte aligned pattern (where N is the font height in pixels) with the first and last two bytes being 00, like so:
