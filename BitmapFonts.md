@@ -15,22 +15,23 @@ For 8x16 fonts, you're looking for 8 (width) x 16 (height) x 8 (bits) = **4096 b
 
 This can be done with some simple scripting; a PHP example would be like this:
 ```php
-function fontToBitmap($fontData,$filename)
+function fontToBitmap($font,$filename,$width=8,$height=16)
 {
-  $i = imagecreate(16*8,16*16);
+  $i = imagecreate($width*16,$height*16);
   imagefill($i,0,0,imagecolorallocate($i, 255, 255, 255));
   $black = imagecolorallocate($i, 0,0,0);
-  for($c=0;$c<256;$c++)
+  $count = strlen($font) / $height;
+  for($c=0;$c<$count;$c++)
   {
-    $cx = (int)($c % 16) * 8;
-    $cy = (int)($c / 16) * 16;
-    for($y=0;$y<16;$y++)
+    $cx = (int)($c % 16) * $width;
+    $cy = (int)($c / 16) * $height;
+    for($y=0;$y<$height;$y++)
     {
-      for($x=0;$x<8;$x++)
+      for($x=0;$x<$width;$x++)
       {
-        if (ord($fontData[$c*16+$y]) & (1<<$x))
+        if (ord($font[$c*$height+$y]) & (1<<$x))
         {
-          imagesetpixel($i,$cx+8-$x,$cy+$y,$black);
+          imagesetpixel($i,$cx+$width-$x-1,$cy+$y,$black);
         }
       }
     }
